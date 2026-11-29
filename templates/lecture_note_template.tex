@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{needspace}
+\usepackage[colorlinks=true,linkcolor=noteBlue,urlcolor=noteBlue]{hyperref}
+\geometry{left=25mm,right=25mm,top=25mm,bottom=25mm}
+\pagestyle{plain}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.35em}
+\allowdisplaybreaks[2]
+
+\definecolor{noteBlue}{HTML}{234B6C}
+\definecolor{noteTeal}{HTML}{247A78}
+\definecolor{noteTint}{HTML}{EEF5F5}
+\definecolor{noteWarm}{HTML}{FAF6EC}
+
+\ctexset{section={format=\Large\bfseries\color{noteBlue},beforeskip=1.8ex plus 0.4ex,afterskip=0.8ex}}
+\ctexset{subsection={format=\large\bfseries\color{noteTeal},beforeskip=1.2ex plus 0.3ex,afterskip=0.5ex}}
+
+\newtcolorbox{overviewbox}{enhanced,breakable,colback=noteTint,colframe=noteTeal!55,boxrule=0.5pt,arc=1mm,left=8pt,right=8pt,top=6pt,bottom=6pt}
+\newtcolorbox{focusbox}[1]{enhanced,breakable,colback=noteBlue!4,colframe=noteBlue!45,boxrule=0.5pt,arc=1mm,left=8pt,right=8pt,top=5pt,bottom=6pt,title={#1},fonttitle=\bfseries}
+\newtcolorbox{tipbox}[1]{enhanced,breakable,colback=noteWarm,colframe=orange!45!black,boxrule=0.45pt,arc=1mm,left=8pt,right=8pt,top=5pt,bottom=6pt,title={#1},fonttitle=\bfseries}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries\color{noteBlue} 课程课堂笔记}\par
+  \vspace{0.35em}
+  {\large\color{noteTeal} 第 X 章：章节标题（YYYY-MM-DD 课堂笔记）}\par
+\end{center}
+\vspace{-0.4em}
+{\color{noteTeal!60}\rule{\linewidth}{0.6pt}}
+
+\noindent\textbf{资料依据：}YYYY-MM-DD 课堂实录（{\small\texttt{05:00--55:00}}，{\small\texttt{01:05:00--01:55:00}}）与课程课件。
+
+\begin{overviewbox}
+\textbf{本章主线}
+\begin{enumerate}
+  \item \textbf{核心模型构建}：说明目标函数、约束条件与变量直观含义。
+  \item \textbf{关键推导与定理}：按课堂板书顺序展开核心公式与证明。
+  \item \textbf{课堂勘误与现实直觉}：标注老师指出的教材漏洞或口头提示的考点。
+\end{enumerate}
+\end{overviewbox}
+
+\section[第一节标题]{第一节标题 \hfill \normalfont\small\texttt{[05:00--35:00]}}
+
+\subsection[子节标题]{子节标题 \hfill \normalfont\small\color{gray}\texttt{[05:00--20:00]}}
+
+正文直接进入概念与数学模型：用简明中文在行内交代变量含义（例如设产出为 $q$、价格为 $p$、劳动为 $l$、资本为 $k$），不单列冗长符号表。
+
+\begin{focusbox}{板书核心推导或课堂勘误 \hfill \normalfont\small\texttt{[22:10--28:40]}}
+此处放置完整黑板推导、一阶/二阶条件证明，或老师针对课件公式指出的修正细节。
+\end{focusbox}
+
+\begin{tipbox}{课堂方法论提示 \hfill \normalfont\small\texttt{[30:00--34:50]}}
+此处记录老师强调的经济学直觉、政策案例或往届考试常见失分陷阱。
+\end{tipbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  \draw[->, thick] (0,0) -- (5.5,0) node[right, font=\small] {$x$};
+  \draw[->, thick] (0,0) -- (0,4.0) node[above, font=\small] {$y$};
+  \node[below left, font=\small] at (0,0) {$O$};
+  % Parametric analytic curve example: concave frontier
+  \draw[very thick, noteBlue, domain=0:90, samples=70]
+    plot ({4.2*cos(\x)}, {3.2*sin(\x)});
+  \draw[thick, noteTeal] (0.8,3.68) -- (4.8,1.08) node[right, font=\scriptsize] {切线};
+  \fill[noteBlue] (2.63,2.50) circle (2.2pt) node[above right, font=\scriptsize] {$E^*(x^*,y^*)$};
+\end{tikzpicture}
+\caption{解析参数化 TikZ 矢量插图示例}
+\end{figure}
+
+\section{课堂重点与考前自测索引}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{3.4cm}p{3.9cm}p{7.3cm}@{}}
+\toprule
+\rowcolor{noteBlue!12}
+\textbf{实录时间戳} & \textbf{核心知识点} & \textbf{复习检验要点与考向} \\
+\midrule
+{\footnotesize\texttt{05:00--20:00}} & 核心模型与假设 & 梳理假设前提与符号含义 \\
+{\footnotesize\texttt{22:10--28:40}} & 黑板关键证明 & 独立复现二阶条件 / 包络定理推导 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

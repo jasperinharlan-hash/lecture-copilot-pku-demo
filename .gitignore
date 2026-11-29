@@ -1,0 +1,36 @@
+# Secrets, local credentials & environment
+.env
+*.dpapi
+_edge_profile/
+
+# Downloaded lecture videos & extraction artifacts
+replays/
+_lecture_extracted/
+courseware/
+*.mp4
+*.mkv
+*.wav
+*.mp3
+*.m3u8
+*.ts
+
+# Upstream vendor clone (cloned separately by user)
+vendor/
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.DS_Store
+Thumbs.db
